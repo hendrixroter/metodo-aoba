@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOBA Canvas</title>
+<meta name="claude:search" content="Canvas de uma página para diagnosticar pedidos de treinamento em três blocos: Analisar, Observar e Agir. A pessoa preenche nove campos, acompanha o progresso numa trilha de etapas e imprime ou salva em PDF em A4 paisagem. Visual escuro e tecnológico em verde quase preto, com vidro fosco, bordas luminosas e brilhos laranja e verde-menta, como um painel de produto ou um business model canvas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04100b;--cr:#f4ecd8;--mu:rgba(244,236,216,.72);--ln:rgba(244,236,216,.13);--or:#ff6b1a;--mi:#3ef0c8;--pt-w:78.4mm;--pt-h:34mm}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{scroll-padding-top:96px;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--cr);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;background:radial-gradient(60rem 36rem at 4% -10%,rgba(255,107,26,.22),transparent 62%),radial-gradient(54rem 40rem at 104% 2%,rgba(62,240,200,.14),transparent 60%),radial-gradient(70rem 40rem at 50% 118%,rgba(62,240,200,.08),transparent 65%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(244,236,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(244,236,216,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 15%,transparent 72%)}
+h1,h2,.num,.sn{font-family:Sora,Inter,system-ui,sans-serif;margin:0}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+::selection{background:rgba(255,107,26,.45);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-a" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5"/></g></symbol>
+  <symbol id="i-o" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-g" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></g></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ex" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:44px 30px}
+@media(min-width:960px){.top .wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:end;padding-block:56px 36px}}
+h1{font-size:clamp(44px,6.4vw,66px);line-height:1;font-weight:800;letter-spacing:-.03em;text-shadow:0 0 40px rgba(255,107,26,.18)}
+h1 em{font-style:normal;font-weight:300}
+.sup{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;padding:7px 15px 7px 12px;border-radius:14px;font-size:14.5px;line-height:1.35;color:var(--mu);background:rgba(255,255,255,.045);border:1px solid var(--ln);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sup::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--mi);box-shadow:0 0 10px var(--mi)}
+.sup b{color:var(--or);font-weight:700}
+.nw{white-space:nowrap}
+.sub{margin:18px 0 0;font-size:clamp(19px,2.3vw,24px);font-weight:500;line-height:1.35;max-width:40ch}
+.panel{padding:18px;border-radius:22px;border:1px solid transparent;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025)) padding-box,linear-gradient(140deg,rgba(255,107,26,.6),rgba(244,236,216,.08) 45%,rgba(62,240,200,.5)) border-box;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+.meter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.ring{width:62px;height:62px;flex:none}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:rgba(244,236,216,.1)}
+.ring .pg{stroke:url(#gr);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.rw{position:relative;flex:none;width:62px;height:62px}
+.rw b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 18px/1 Sora,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.rw small{position:relative;top:2px;font-size:12px;font-weight:600;color:var(--mu)}
+.mv strong{display:block;font:600 16px/1.2 Sora,Inter,sans-serif}
+.mv span{font-size:13.5px;color:var(--mu)}
+.top button{font:600 16px/1 Inter,system-ui,sans-serif;min-height:48px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,box-shadow .25s,background .2s,border-color .2s}
+#clear{margin-left:auto;min-height:44px;padding:0 14px;font-size:14.5px;color:var(--cr);background:rgba(255,255,255,.04);border:1px solid var(--ln)}
+#clear:hover{background:rgba(255,255,255,.08);border-color:rgba(244,236,216,.32)}
+#print{width:100%;padding:0 18px;border:0;color:#1a0b02;background:linear-gradient(135deg,#ff9550,#ff6b1a 55%,#ef5108);box-shadow:0 10px 30px -10px rgba(255,107,26,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+#print:hover{transform:translateY(-1px);box-shadow:0 14px 38px -10px rgba(255,107,26,1),inset 0 1px 0 rgba(255,255,255,.4)}
+#print svg{width:19px;height:19px}
+.top button:focus-visible{outline:2px solid var(--mi);outline-offset:3px}
+#msg{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--mu);min-height:1.4em}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>AOBA <em>Canvas</em></h1>
+      <p class="sup"><span>Método AOBA (<b>A</b>nalisar, <b>OB</b>servar, <b>A</b>gir) <span class="nw">— Hendrix Roter</span></span></p>
+      <p class="sub">Antes de pedir treinamento, separe sintoma de causa.</p>
+    </div>
+    <div class="panel">
+      <div class="meter">
+        <div class="rw"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b1a"/><stop offset="1" stop-color="#3ef0c8"/></linearGradient></defs><circle class="tr" cx="32" cy="32" r="26"/><circle class="pg" id="ring" cx="32" cy="32" r="26" transform="rotate(-90 32 32)" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg><b><span id="done">0</span><small>/9</small></b></div>
+        <div class="mv"><strong>Progresso</strong><span>campos preenchidos</span></div>
+        <button id="clear" type="button">Limpar campos</button>
+      </div>
+      <button id="print" type="button"><svg aria-hidden="true"><use href="#i-pr"/></svg>Imprimir / salvar PDF</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<style>
+.steps{position:sticky;top:0;z-index:5;padding-block:10px;background:linear-gradient(rgba(4,16,11,.9),rgba(4,16,11,.74));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-block:1px solid var(--ln)}
+.steps .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{font:inherit;color:var(--cr);cursor:pointer;text-align:left;min-height:52px;padding:6px 10px 9px 6px;border-radius:14px;background:transparent;border:1px solid transparent;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:8px;transition:background .2s,border-color .2s}
+.step:hover{background:rgba(255,255,255,.045);border-color:var(--ln)}
+.step:focus-visible{outline:2px solid var(--mi);outline-offset:2px}
+.node{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mu);background:rgba(255,255,255,.05);border:1px solid var(--ln);transition:all .3s}
+.node svg{width:18px;height:18px}
+.sn{font-size:15px;font-weight:600;line-height:1.2}
+.sn b{color:var(--or);font-weight:700;margin-right:6px}
+.cnt{font-size:13px;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:3px;border-radius:3px;background:rgba(244,236,216,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--or),var(--mi));box-shadow:0 0 10px rgba(62,240,200,.7);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.step.on .node{color:var(--or);border-color:var(--or);box-shadow:0 0 0 4px rgba(255,107,26,.14),0 0 18px rgba(255,107,26,.45)}
+.step.done .node{color:#04100b;background:var(--mi);border-color:var(--mi);box-shadow:0 0 18px rgba(62,240,200,.55)}
+@media(min-width:960px){.steps .wrap{gap:26px}}
+@media(max-width:640px){.step{grid-template-columns:auto minmax(0,1fr);column-gap:8px;padding:5px 6px 8px 4px}.cnt{display:none}.sn{font-size:13.5px}.sn b{display:block;margin:0 0 1px}.node{width:32px;height:32px}}
+</style>
+<nav class="steps" aria-label="Trilha do método">
+  <div class="wrap">
+    <button class="step" type="button" data-b="0"><span class="node"><svg aria-hidden="true"><use href="#i-a"/></svg></span><span class="sn"><b>01</b>Analisar</span><span class="cnt">0/3</span><span class="bar"><i></i></span></button>
+    <button class="step" type="button" data-b="1"><span class="node"><svg aria-hidden="true"><use href="#i-o"/></svg></span><span class="sn"><b>02</b>Observar</span><span class="cnt">0/3</span><span class="bar"><i></i></span></button>
+    <button class="step" type="button" data-b="2"><span class="node"><svg aria-hidden="true"><use href="#i-g"/></svg></span><span class="sn"><b>03</b>Agir</span><span class="cnt">0/3</span><span class="bar"><i></i></span></button>
+  </div>
+</nav>
+
+<style>
+main{padding-block:26px 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.blk{position:relative;display:flex;flex-direction:column;border-radius:22px;border:1px solid transparent;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 42%,rgba(255,255,255,.035)) padding-box,linear-gradient(150deg,rgba(255,107,26,.6),rgba(244,236,216,.07) 38%,rgba(244,236,216,.05) 62%,rgba(62,240,200,.45)) border-box;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px -36px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);transition:box-shadow .35s}
+.blk:hover{box-shadow:0 30px 70px -32px rgba(0,0,0,.9),0 0 46px -14px rgba(255,107,26,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.blk.on{box-shadow:0 30px 70px -32px rgba(0,0,0,.9),0 0 0 1px rgba(255,107,26,.45),0 0 60px -12px rgba(255,107,26,.42),inset 0 1px 0 rgba(255,255,255,.08)}
+.blk.done:not(.on){box-shadow:0 30px 70px -32px rgba(0,0,0,.9),0 0 0 1px rgba(62,240,200,.35),0 0 50px -16px rgba(62,240,200,.35)}
+.bh{display:flex;align-items:center;gap:16px;padding:22px 22px 18px;border-bottom:1px solid var(--ln)}
+.num{flex:none;font-size:58px;line-height:.9;font-weight:800;letter-spacing:-.045em;background:linear-gradient(160deg,#ffc08f,#ff6b1a 48%,#e5470a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,107,26,.4))}
+h2{font-size:25px;line-height:1.05;font-weight:700;letter-spacing:.02em}
+h2 span{color:var(--or)}
+.bs{margin:6px 0 0;font-size:14.5px;line-height:1.3;color:var(--mu)}
+.bt{flex:1}
+.br{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ic{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:var(--mi);background:rgba(62,240,200,.08);border:1px solid rgba(62,240,200,.3);box-shadow:0 0 26px -6px rgba(62,240,200,.5),inset 0 0 14px rgba(62,240,200,.08)}
+.ic svg{width:20px;height:20px}
+.fl{display:flex;flex-direction:column;gap:18px;padding:20px 22px 22px;flex:1}
+.f{display:flex;flex-direction:column;gap:9px;flex:1}
+label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;line-height:1.3}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(244,236,216,.32);color:#04100b;transition:all .3s}
+.dot svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:all .3s}
+.f.ok .dot{background:var(--mi);border-color:var(--mi);box-shadow:0 0 12px rgba(62,240,200,.6)}
+.f.ok .dot svg{opacity:1;transform:none}
+textarea{flex:1;width:100%;min-height:118px;resize:vertical;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--cr);caret-color:var(--or);background:rgba(2,10,7,.5);border:1px solid var(--ln);border-radius:14px;padding:13px 15px;transition:border-color .2s,box-shadow .25s,background .2s}
+textarea::placeholder{color:rgba(244,236,216,.48);opacity:1}
+textarea:hover{border-color:rgba(244,236,216,.28);background:rgba(2,10,7,.6)}
+textarea:focus{outline:none;border-color:var(--or);background:rgba(2,10,7,.72);box-shadow:0 0 0 3px rgba(255,107,26,.22),0 0 30px -6px rgba(255,107,26,.6)}
+.f.ok textarea:not(:focus){border-color:rgba(62,240,200,.32)}
+.warn{display:none;margin:0;font-size:13px;line-height:1.35;color:#ffab73;font-weight:600}
+.f.long .warn{display:block}
+.pt{display:none;padding:1.6mm 2.2mm;border:.3mm solid #cfd6cd;border-radius:1.6mm;background:#fbfaf5;color:#0c1a13;font:400 10pt/1.3 Inter,system-ui,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.meas{display:block;position:absolute;left:-9999px;top:0;width:var(--pt-w);visibility:hidden}
+@media(min-width:960px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .blk:not(:last-child)::after{content:"";position:absolute;z-index:2;right:-31px;top:31px;width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4.2 12.3 8l-3.8 3.8' fill='none' stroke='%2304100b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 0 22px rgba(255,107,26,.65)}
+}
+@media(max-width:480px){.bh{padding:18px 16px 14px;gap:12px}.num{font-size:46px}h2{font-size:22px}.fl{padding:16px}}
+</style>
+<main>
+  <div class="wrap grid">
+
+    <section class="blk" id="b1" aria-labelledby="h-a">
+      <header class="bh">
+        <span class="num">01</span>
+        <div class="bt"><div class="br"><h2 id="h-a"><span>A</span>NALISAR</h2><span class="ic"><svg aria-hidden="true"><use href="#i-a"/></svg></span></div><p class="bs">Sintoma vs Causa</p></div>
+      </header>
+      <div class="fl">
+        <div class="f">
+          <label for="f1"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Qual é o sintoma visível?</label>
+          <textarea id="f1" placeholder="O que aparece no indicador ou na reclamação? Ex.: retrabalho de 18% na conferência."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+        <div class="f">
+          <label for="f2"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Qual causa foi comprovada?</label>
+          <textarea id="f2" placeholder="Só o que tem prova: dado, registro ou observação direta."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+        <div class="f">
+          <label for="f3"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>O que ainda é hipótese?</label>
+          <textarea id="f3" placeholder="O que você suspeita, mas ainda não testou."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="b2" aria-labelledby="h-o">
+      <header class="bh">
+        <span class="num">02</span>
+        <div class="bt"><div class="br"><h2 id="h-o"><span>OB</span>SERVAR</h2><span class="ic"><svg aria-hidden="true"><use href="#i-o"/></svg></span></div><p class="bs">O que o trabalho real mostrou</p></div>
+      </header>
+      <div class="fl">
+        <div class="f">
+          <label for="f4"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>O que acontece na operação?</label>
+          <textarea id="f4" placeholder="Descreva o que viu no posto de trabalho, não no relatório."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+        <div class="f">
+          <label for="f5"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Onde indicador e trabalho real discordam?</label>
+          <textarea id="f5" placeholder="O número diz uma coisa e a rotina mostra outra. Onde?"></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+        <div class="f">
+          <label for="f6"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Qual evidência sustenta a causa?</label>
+          <textarea id="f6" placeholder="Dado, registro, observação ou fala que comprova a causa."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="b3" aria-labelledby="h-g">
+      <header class="bh">
+        <span class="num">03</span>
+        <div class="bt"><div class="br"><h2 id="h-g"><span>A</span>GIR</h2><span class="ic"><svg aria-hidden="true"><use href="#i-g"/></svg></span></div><p class="bs">Ação proporcional + indicador</p></div>
+      </header>
+      <div class="fl">
+        <div class="f">
+          <label for="f7"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Treinamento, processo, gestão ou meta?</label>
+          <textarea id="f7" placeholder="Escolha a alavanca que ataca a causa comprovada e diga por quê."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+        <div class="f">
+          <label for="f8"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Quem faz o quê, até quando?</label>
+          <textarea id="f8" placeholder="Responsável, ação e prazo. Ex.: Ana reativa o checklist até 10/01."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+        <div class="f">
+          <label for="f9"><span class="dot"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Qual indicador mostra se funcionou?</label>
+          <textarea id="f9" placeholder="Indicador, linha de base e meta. Ex.: retrabalho de 18% para 6% em 60 dias."></textarea>
+          <div class="pt" aria-hidden="true"></div>
+          <p class="warn">Texto longo: na impressão a fonte já está no mínimo e o final pode ser cortado. Resuma um pouco.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<style>
+.foot p{margin:0;padding:18px 0 38px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:15px;color:var(--mu)}
+.foot b{color:var(--cr);font-weight:600}
+.foot a{display:inline-flex;align-items:center;gap:7px;color:var(--mi);text-decoration:none;border-bottom:1px solid rgba(62,240,200,.45);overflow-wrap:anywhere;transition:color .2s,border-color .2s}
+.foot a:hover{color:#9dfbe5;border-color:var(--mi)}
+.foot a:focus-visible{outline:2px solid var(--mi);outline-offset:3px;border-radius:3px}
+.foot a svg{width:15px;height:15px;flex:none}
+</style>
+<footer class="foot">
+  <div class="wrap"><p><b>Artigo oficial</b> <a href="https://doi.org/10.5281/zenodo.24603004" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24603004<svg aria-hidden="true"><use href="#i-ex"/></svg></a></p></div>
+</footer>
+<div class="pt meas" id="meas" aria-hidden="true"></div>
+
+<style>
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{width:297mm;height:209mm;overflow:hidden;background:#fff!important;color:#0c1a13;min-height:0}
+  body::before,.steps,.panel,.warn,textarea{display:none!important}
+  .wrap{max-width:none;margin:0;padding:0 12mm}
+  .top .wrap{display:block;height:32mm;padding-top:8mm;background:linear-gradient(90deg,#ff6b1a,#13b394) left bottom/100% .7mm no-repeat;background-origin:content-box;background-clip:content-box}
+  h1{font-size:25pt;color:#0c1a13;text-shadow:none}
+  .sup{display:block;margin:1.6mm 0 0;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:9.5pt;color:#3c4a42}
+  .sup::before{display:none}
+  .sup b{color:#e8590c}
+  .sub{font-size:12pt;font-weight:600;margin-top:1.8mm;max-width:none;color:#0c1a13}
+  main{padding:6mm 0 0}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7mm;height:152mm}
+  .blk{height:152mm;break-inside:avoid;border:.3mm solid #c3cac1;border-radius:3.5mm;background:linear-gradient(90deg,#ff6b1a,#13b394) top/100% 1.2mm no-repeat,#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important}
+  .bh{flex:none;height:19mm;padding:1.2mm 4.5mm 0;gap:3.5mm;border-bottom:.25mm solid #e1e5de}
+  .num{font-size:24pt;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ff6b1a;filter:none}
+  h2{font-size:14.5pt;color:#0c1a13}
+  .bs{font-size:8.5pt;margin-top:.6mm;color:#4a5850}
+  .br{gap:2mm}
+  .ic{width:7.5mm;height:7.5mm;border-radius:2.2mm;background:none;border:.3mm solid #13b394;box-shadow:none;color:#0f9e85}
+  .ic svg{width:4.2mm;height:4.2mm}
+  .fl{min-height:0;padding:3.5mm;gap:3mm}
+  .f{min-height:0;gap:0}
+  label{flex:none;height:5.5mm;gap:1.6mm;font-size:8pt;line-height:1.2;color:#0c1a13;white-space:nowrap;overflow:hidden}
+  .dot{width:2.6mm;height:2.6mm;border:.3mm solid #13b394;background:none;box-shadow:none!important}
+  .dot svg{display:none}
+  .f.ok .dot{background:#13b394;border-color:#13b394}
+  .pt{display:block;flex:1;min-height:0;overflow:hidden}
+  .pt:empty{background-image:repeating-linear-gradient(to bottom,transparent 0 6.25mm,rgba(12,26,19,.15) 6.25mm 6.5mm);background-position:0 1.2mm;background-origin:content-box;background-clip:content-box}
+  .blk:not(:last-child)::after{content:"";position:absolute;z-index:2;right:-6.9mm;top:6.4mm;width:6.6mm;height:6.6mm;border-radius:50%;border:.6mm solid #fff;box-shadow:none;background:#ff6b1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4.2 12.3 8l-3.8 3.8' fill='none' stroke='%2304100b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/3.3mm no-repeat}
+  .foot{padding-top:4.5mm}
+  .foot p{padding:2.4mm 0 0;border-top:.3mm solid #0c1a13;font-size:8.5pt;color:#0c1a13;gap:0 2.5mm}
+  .foot b{color:#0c1a13}
+  .foot a{color:#0c1a13;border-bottom:.35mm solid #ff6b1a}
+  .foot a svg{display:none}
+}
+</style>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const KEY = 'aoba-canvas-v1';
+  const PX = 96 / 25.4;
+  const fs = [...document.querySelectorAll('.f')].map(el => ({ el, ta: el.querySelector('textarea'), pt: el.querySelector('.pt') }));
+  const blks = [...document.querySelectorAll('.blk')];
+  const steps = [...document.querySelectorAll('.step')];
+  const meas = $('#meas'), msg = $('#msg'), printBtn = $('#print'), clearBtn = $('#clear'), ring = $('#ring'), doneEl = $('#done');
+  const RC = 2 * Math.PI * 26;
+  const say = t => { msg.textContent = t; };
+
+  const grow = ta => {
+    ta.style.minHeight = '';
+    if (ta.scrollHeight > ta.clientHeight) ta.style.minHeight = (ta.scrollHeight + 4) + 'px';
+  };
+
+  // Ajusta a fonte de cada campo para caber na caixa impressa (A4 paisagem)
+  const fit = f => {
+    const t = f.ta.value;
+    grow(f.ta);
+    if (getComputedStyle(meas).display === 'none') return;
+    if (!t.trim()) { f.pt.textContent = ''; f.pt.style.fontSize = ''; f.el.classList.remove('long'); return; }
+    f.pt.textContent = t;
+    const max = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pt-h')) * PX;
+    meas.textContent = t;
+    let s = 10;
+    meas.style.fontSize = s + 'pt';
+    while (meas.offsetHeight > max && s > 6.5) { s -= 0.5; meas.style.fontSize = s + 'pt'; }
+    f.pt.style.fontSize = s + 'pt';
+    f.el.classList.toggle('long', meas.offsetHeight > max);
+  };
+  const fitAll = () => fs.forEach(fit);
+
+  // Progresso: pontos dos campos, trilha de etapas e anel geral
+  const prog = () => {
+    let tot = 0;
+    fs.forEach(f => f.el.classList.toggle('ok', !!f.ta.value.trim()));
+    blks.forEach((b, i) => {
+      const n = b.querySelectorAll('.f.ok').length;
+      tot += n;
+      b.classList.toggle('done', n === 3);
+      const s = steps[i];
+      s.classList.toggle('done', n === 3);
+      s.querySelector('.cnt').textContent = n + '/3';
+      s.querySelector('.bar i').style.width = (n / 3 * 100) + '%';
+      s.setAttribute('aria-label', s.querySelector('.sn').textContent.replace(/^(\d+)/, '$1 ') + ', ' + n + ' de 3 campos preenchidos');
+    });
+    doneEl.textContent = tot;
+    ring.style.strokeDashoffset = RC * (1 - tot / 9);
+  };
+
+  const collect = () => Object.fromEntries(fs.map(f => [f.ta.id, f.ta.value]));
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+  let tm;
+  const save = () => { clearTimeout(tm); tm = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }, 250); };
+  const fill = s => { fs.forEach(f => { f.ta.value = typeof s[f.ta.id] === 'string' ? s[f.ta.id] : ''; }); fitAll(); prog(); };
+
+  let undo = null, ut;
+  const resetClear = () => { undo = null; clearTimeout(ut); clearBtn.textContent = 'Limpar campos'; };
+  fs.forEach(f => f.ta.addEventListener('input', () => { fit(f); prog(); save(); if (undo) resetClear(); }));
+
+  clearBtn.addEventListener('click', () => {
+    if (undo) { fill(undo); save(); resetClear(); say('Campos restaurados.'); return; }
+    const cur = collect();
+    if (!Object.values(cur).some(v => v.trim())) { say('Os campos já estão vazios.'); return; }
+    fill({}); save(); undo = cur;
+    clearBtn.textContent = 'Desfazer limpeza';
+    say('Campos limpos.');
+    ut = setTimeout(resetClear, 10000);
+  });
+
+  // Bloco ativo acende na trilha
+  const setOn = b => blks.forEach((x, i) => { x.classList.toggle('on', x === b); steps[i].classList.toggle('on', x === b); });
+  document.addEventListener('focusin', e => setOn(e.target.closest ? e.target.closest('.blk') : null));
+  document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; setOn(a && a.closest ? a.closest('.blk') : null); }, 0));
+  steps.forEach((s, i) => s.addEventListener('click', () => {
+    const tas = [...blks[i].querySelectorAll('textarea')];
+    const t = tas.find(x => !x.value.trim()) || tas[0];
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    blks[i].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    t.focus({ preventScroll: true });
+  }));
+
+  // Impressão: tenta o diálogo do navegador; se o visualizador bloquear, gera o PDF
+  let printed = false, busy = false;
+  addEventListener('beforeprint', () => { printed = true; fitAll(); });
+  const mq = matchMedia('print');
+  if (mq.addEventListener) mq.addEventListener('change', e => { if (e.matches) printed = true; });
+  const dlP = (window.claude && window.claude.use) ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+
+  const loadLib = () => window.jspdf ? Promise.resolve() : new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+    s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+
+  const clean = t => t.replace(/→/g, '->').replace(/←/g, '<-').replace(/≥/g, '>=').replace(/≤/g, '<=')
+    .replace(/[^\t\n\r\x20-\x7E\xA0-\xFF–—‘’“”•…€]/g, '');
+
+  const buildPdf = () => {
+    const { jsPDF } = window.jspdf;
+    const d = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const INK = [12, 26, 19], MUT = [60, 74, 66], OR = [255, 107, 26], ORD = [232, 89, 12], TE = [19, 179, 148], TED = [15, 158, 133], BR = [195, 202, 193], SEP = [225, 229, 222], FI = [251, 250, 245], FB = [207, 214, 205], RL = [214, 216, 208], WH = [255, 255, 255];
+    const bg = c => d.setFillColor(...c), ln = c => d.setDrawColor(...c), tc = c => d.setTextColor(...c);
+    const font = (w, s) => { d.setFont('helvetica', w); d.setFontSize(s); };
+    const MM = 25.4 / 72;
+    const grad = (x, y, w, h) => { const n = 80; for (let i = 0; i < n; i++) { const k = i / (n - 1); bg(OR.map((v, j) => Math.round(v + (TE[j] - v) * k))); d.rect(x + i * w / n, y, w / n + 0.08, h, 'F'); } };
+    d.setLineHeightFactor(1.3);
+
+    tc(INK); font('bold', 25); d.text('AOBA', 12, 16.2);
+    const cw = d.getTextWidth('AOBA ');
+    font('normal', 25); d.text('Canvas', 12 + cw, 16.2);
+    let x = 12;
+    [['Método AOBA (', 0], ['A', 1], ['nalisar, ', 0], ['OB', 1], ['servar, ', 0], ['A', 1], ['gir) — Hendrix Roter', 0]].forEach(([t, o]) => {
+      font(o ? 'bold' : 'normal', 9.5); tc(o ? ORD : MUT); d.text(t, x, 22.6); x += d.getTextWidth(t);
+    });
+    tc(INK); font('bold', 12); d.text('Antes de pedir treinamento, separe sintoma de causa.', 12, 28.8);
+    grad(12, 31.3, 273, 0.7);
+
+    const W = (273 - 14) / 3, Y = 38, H = 152, FH = (H - 0.6 - 19 - 7 - 6) / 3;
+    [...document.querySelectorAll('.blk')].forEach((b, i) => {
+      const X = 12 + i * (W + 7);
+      const n = b.querySelector('.num').textContent, h = b.querySelector('h2'), ini = h.querySelector('span').textContent, rest = h.textContent.slice(ini.length);
+      bg(WH); d.roundedRect(X, Y, W, H, 3.5, 3.5, 'F');
+      d.saveGraphicsState(); d.roundedRect(X, Y, W, H, 3.5, 3.5, null); d.clip(); d.discardPath();
+      grad(X, Y, W, 1.2);
+      d.restoreGraphicsState();
+      ln(BR); d.setLineWidth(0.3); d.roundedRect(X, Y, W, H, 3.5, 3.5, 'S');
+      ln(SEP); d.setLineWidth(0.25); d.line(X, Y + 19, X + W, Y + 19);
+      font('bold', 24); tc(OR); d.text(n, X + 4.5, Y + 14);
+      const nx = X + 4.5 + d.getTextWidth(n) + 3.5;
+      font('bold', 14.5); d.text(ini, nx, Y + 10.4); tc(INK); d.text(rest, nx + d.getTextWidth(ini), Y + 10.4);
+      font('normal', 8.5); tc([74, 88, 80]); d.text(b.querySelector('.bs').textContent, nx, Y + 15.2);
+      const ix = X + W - 4.5 - 7.5, iy = Y + 3.6, cx = ix + 3.75, cy = iy + 3.75;
+      ln(TE); d.setLineWidth(0.3); d.roundedRect(ix, iy, 7.5, 7.5, 2.2, 2.2, 'S');
+      ln(TED); d.setLineWidth(0.4); d.setLineCap('round'); d.setLineJoin('round');
+      if (i === 0) { d.circle(cx - 0.4, cy - 0.4, 1.5, 'S'); d.line(cx + 0.7, cy + 0.7, cx + 1.9, cy + 1.9); }
+      else if (i === 1) { d.ellipse(cx, cy, 2.4, 1.35, 'S'); bg(TED); d.circle(cx, cy, 0.62, 'F'); }
+      else { const k = 4.4 / 24, P = [[13, 2], [4, 14], [11, 14], [10, 22], [19, 10], [12, 10]]; const r = P.map((p, j) => { const q = P[(j + 1) % P.length]; return [(q[0] - p[0]) * k, (q[1] - p[1]) * k]; }); d.lines(r.slice(0, -1), cx + (13 - 12) * k, cy + (2 - 12) * k, [1, 1], 'S', true); }
+      let fy = Y + 19 + 3.5;
+      b.querySelectorAll('.f').forEach(f => {
+        const ta = f.querySelector('textarea'), t = clean(ta.value), filled = !!ta.value.trim();
+        ln(TE); d.setLineWidth(0.3); if (filled) { bg(TE); d.circle(X + 4.8, fy + 2.75, 1.3, 'FD'); } else d.circle(X + 4.8, fy + 2.75, 1.3, 'S');
+        tc(INK); font('bold', 8); d.text(f.querySelector('label').textContent.trim(), X + 7.7, fy + 3.7);
+        const bx = X + 3.5, by = fy + 5.5, bw = W - 7, bh = FH - 5.5;
+        bg(FI); ln(FB); d.setLineWidth(0.3); d.roundedRect(bx, by, bw, bh, 1.6, 1.6, 'FD');
+        if (!t.trim()) {
+          ln(RL); d.setLineWidth(0.25);
+          for (let ly = by + 7.6; ly < by + bh - 1.5; ly += 6.5) d.line(bx + 2.2, ly, bx + bw - 2.2, ly);
+        } else {
+          let s = 10, lines;
+          for (;;) { font('normal', s); lines = d.splitTextToSize(t, bw - 4.4); if (lines.length * s * MM * 1.3 <= bh - 3.2 || s <= 6.5) break; s -= 0.5; }
+          const keep = Math.max(1, Math.floor((bh - 3.2) / (s * MM * 1.3)));
+          tc(INK); d.text(lines.slice(0, keep), bx + 2.2, by + 1.6 + s * MM * 0.95);
+        }
+        fy += FH + 3;
+      });
+      if (i < 2) {
+        const ax = X + W + 3.5, ay = Y + 9.7;
+        bg(OR); ln(WH); d.setLineWidth(0.6); d.circle(ax, ay, 3.3, 'FD');
+        ln(INK); d.setLineWidth(0.55); d.setLineCap('round'); d.setLineJoin('round');
+        d.line(ax - 1.6, ay, ax + 1.4, ay); d.lines([[1.3, 1.3], [-1.3, 1.3]], ax + 0.1, ay - 1.3);
+      }
+    });
+
+    ln(INK); d.setLineWidth(0.3); d.line(12, 194.5, 285, 194.5);
+    tc(INK); font('bold', 8.5); d.text('Artigo oficial', 12, 199.4);
+    const url = 'https://doi.org/10.5281/zenodo.24603004';
+    const ax = 12 + d.getTextWidth('Artigo oficial') + 2.5;
+    font('normal', 8.5); tc(INK); d.textWithLink(url, ax, 199.4, { url });
+    ln(OR); d.setLineWidth(0.35); d.line(ax, 200.3, ax + d.getTextWidth(url), 200.3);
+    return d.output('blob');
+  };
+
+  const pdfFallback = async () => {
+    if (busy) return;
+    busy = true;
+    say('Gerando o PDF...');
+    try {
+      const dl = await Promise.race([dlP, new Promise(r => setTimeout(() => r(null), 5000))]);
+      if (!dl) { say('A impressão está bloqueada nesta visualização. Abra o canvas no navegador e use Ctrl+P.'); return; }
+      await loadLib();
+      await dl.save({ filename: 'AOBA Canvas.pdf', data: buildPdf() });
+      say('PDF salvo.');
+    } catch (e) {
+      const c = e && e.code;
+      say(c === 'declined' ? 'Download cancelado.'
+        : c === 'rate_limited' ? 'Já existe um download aguardando. Tente de novo em instantes.'
+        : c === 'host_unavailable' ? 'Este app não salva arquivos. Abra o canvas no navegador ou no computador.'
+        : 'Não foi possível gerar o PDF aqui. Abra o canvas no navegador e use Ctrl+P.');
+    } finally { busy = false; }
+  };
+
+  printBtn.addEventListener('click', () => {
+    fitAll(); printed = false; say('');
+    try { window.print(); } catch (e) {}
+    setTimeout(() => { if (!printed) pdfFallback(); }, 700);
+  });
+
+  const start = data => { fill(data && data.f ? data.f : load()); };
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ f: collect() }));
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+  else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+}
+</script>
+</body>
+</html>
