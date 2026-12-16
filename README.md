@@ -4,6 +4,8 @@
 
 **[📄 Baixar gratuitamente o PDF no Zenodo — DOI: 10.5281/zenodo.24603004](https://doi.org/10.5281/zenodo.24603004)**
 
+**[AOBA Canvas interativo](https://hendrixroter.github.io/metodo-aoba/canvas.html)**
+
 ## O que é o Método AOBA
 
 O Método AOBA (Analisar, OBservar, Agir) é uma alternativa moderna e ágil ao ADDIE, criada por Hendrix Roter para as áreas de Treinamento e Desenvolvimento (T&D) e Desenvolvimento Humano e Organizacional (DHO).
